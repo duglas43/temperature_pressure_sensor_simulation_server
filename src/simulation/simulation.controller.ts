@@ -1,4 +1,4 @@
-import { Controller, Patch, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { CreateSimulationDto } from './dtos';
 import { SimulationService } from './simulation.service';
@@ -8,9 +8,14 @@ import { SimulationService } from './simulation.service';
 export class SimulationController {
   constructor(private readonly simulationService: SimulationService) {}
 
+  @Post()
+  create(@Body() createSimulationDto: CreateSimulationDto): void {
+    this.simulationService.create(createSimulationDto);
+  }
+
   @Post('start')
-  start(@Body() createSimulationDto: CreateSimulationDto): void {
-    this.simulationService.start(createSimulationDto);
+  start(): void {
+    this.simulationService.start();
   }
 
   @Post('pause')

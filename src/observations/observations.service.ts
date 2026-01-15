@@ -17,4 +17,8 @@ export class ObservationsService {
   create(observations: Observation): void {
     this.observationRepository.create(observations);
   }
+
+  clear(): void {
+    this.observationRepository.clear();
+  }
 }

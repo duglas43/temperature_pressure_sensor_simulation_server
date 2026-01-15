@@ -28,4 +28,8 @@ export class ObservationRepository {
   public delete(time: number): void {
     this.observations = this.observations.filter((obs) => obs.time !== time);
   }
+
+  public clear(): void {
+    this.observations = [];
+  }
 }
